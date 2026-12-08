@@ -1,22 +1,18 @@
-
-# pip install pyfiglet if not already installed
-!pip install pyfiglet
+!pip install pyfiglet -q
 
 import pyfiglet
 
 ascii_list = [
-73, 32, 119, 105, 108, 108, 32, 98, 101, 32, 116, 104, 101, 32,
-98, 101, 115, 116, 32, 68, 97, 116, 97, 32, 115, 99, 105, 101, 110, 116, 105, 115, 116, 46
+    73, 32, 119, 105, 108, 108, 32, 98, 101, 32, 116, 104, 101, 32,
+    98, 101, 115, 116, 32, 68, 97, 116, 97, 32, 115, 99, 105, 101, 110, 116, 105, 115, 116, 46
 ]
 
-# Build the sentence
-message = ""
-for code in ascii_list:
-message += chr(code)
+# تحويل الأرقام إلى نص
+message = "".join(chr(code) for code in ascii_list)
 
-# Make it curvy and nice
-fancy_text = pyfiglet.figlet_format(message)
+# تنسيق النص بخط مزخرف وعريض
+fancy_text = pyfiglet.figlet_format(message, width=120)
 print(fancy_text)
 
-# Add some fun emojis at the end
+# طباعة الرموز التعبيرية في النهاية
 print("🐍 📊 🚀 👨‍💻 👩‍💻")
